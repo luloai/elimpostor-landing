@@ -32,12 +32,21 @@ section h2 { font-size: clamp(2.8rem, 7vw, 6rem); max-width: 16ch; }
 .how, .hint, .words, .faq, .end { padding: clamp(72px, 12vh, 136px) var(--edge); }
 
 .how { padding-top: 0; }
-.how ol { list-style: none; padding: 0; margin-top: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 1.6vw, 24px); }
-.how li { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: clamp(28px, 3vw, 48px); border-radius: 40px; background: var(--pink); color: #7a0f3f; }
-.how li:nth-child(2) { background: var(--purple); color: var(--plum); }
-.how li:nth-child(3) { background: var(--cobalt); color: #fff; }
-.how h3 { font-size: clamp(2.2rem, 3.4vw, 3.4rem); margin-bottom: 14px; }
-.how img { width: min(100%, 290px); height: auto; margin: 0 auto; border-radius: 13% / 6%; border: 7px solid var(--ink); background: var(--ink); }
+.how ol { list-style: none; padding: 0; margin-top: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.how ol > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: clamp(32px, 5vw, 80px); min-height: 680px; padding: clamp(40px, 4.5vw, 72px); border-radius: 48px; background: var(--pink); color: #7a0f3f; }
+.how ol > li:nth-child(2) { background: var(--lilac); color: var(--cobalt); }
+.how ol > li:nth-child(3) { background: var(--cobalt); color: #fff; }
+.how h3 { font-size: clamp(3rem, 6.4vw, 6rem); margin-bottom: 20px; }
+.how p { font-size: clamp(1.15rem, 1.6vw, 1.4rem); max-width: 30ch; text-wrap: pretty; }
+.phones { display: flex; justify-content: center; gap: clamp(14px, 2vw, 32px); }
+.phones img { flex: 0 1 270px; min-width: 0; height: auto; border-radius: 13% / 6%; border: 7px solid var(--ink); background: var(--ink); }
+.talk { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(12px, 2.4vw, 40px); }
+.talk li { display: grid; justify-items: center; align-content: end; gap: 10px; font-weight: 700; }
+.talk svg { width: min(100%, 150px); }
+.talk q { quotes: none; position: relative; margin-bottom: 14px; padding: 16px 24px; border-radius: 24px; background: #fff; font: 400 clamp(1.4rem, 2.3vw, 2.2rem)/1.15 Anton, Impact, sans-serif; text-transform: uppercase; text-align: center; }
+.talk q::after { content: ""; position: absolute; left: 50%; bottom: -12px; translate: -50%; border: 14px solid transparent; border-top-color: #fff; border-bottom: 0; }
+.talk li:last-child q { background: var(--cobalt); color: #fff; }
+.talk li:last-child q::after { border-top-color: var(--cobalt); }
 
 .hint { background: var(--blue); color: var(--navy); display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(40px, 6vw, 96px); }
 .hint .lead { margin: 20px 0 36px; }
@@ -48,7 +57,7 @@ fieldset span { display: flex; justify-content: space-between; align-items: cent
 fieldset small { font-size: 1rem; font-weight: 500; }
 fieldset :checked + span { background: var(--navy); color: #fff; }
 fieldset :focus-visible + span { outline: 3px solid var(--navy); outline-offset: 3px; }
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 24px); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
 .card { background: #fff; border-radius: 36px; overflow: hidden; text-align: center; display: grid; grid-template-rows: auto auto 1fr auto; min-height: 460px; padding-top: 48px; font-weight: 600; }
 .card strong { font-size: clamp(2.4rem, 4.4vw, 4.2rem); margin: 6px 0; }
 .liar { color: #7a0f3f; }
@@ -90,14 +99,21 @@ details p { padding: 0 26px 24px; max-width: 60ch; }
 .policy h2 { font: 700 1.4rem/1.3 system-ui, sans-serif; text-transform: none; margin: 40px 0 8px; max-width: none; }
 .policy .date { margin-top: 48px; font-size: 1rem; }
 
+@media (max-width: 960px) {
+  .hint, .faq, .how ol > li { grid-template-columns: minmax(0, 1fr); }
+  .how ol > li { min-height: 0; }
+}
 @media (max-width: 760px) {
   .people { grid-template-columns: repeat(6, 1fr); gap: 20px 12px; }
   .people li { grid-column: span 2; }
   .people li:nth-child(4) { grid-column: 2 / span 2; }
-  .how ol, .hint, .faq { grid-template-columns: 1fr; }
-  .how li { border-radius: 32px; }
-  .how img { width: 230px; }
+    .how ol { gap: 14px; }
+  .how ol > li { min-height: 0; padding: 36px 22px; border-radius: 32px; }
+  .phones img { border-width: 5px; }
+  .talk svg { width: 104px; }
+  .talk q { padding: 12px 12px; font-size: clamp(1.05rem, 5.4vw, 1.4rem); }
   .card { min-height: 340px; padding-top: 32px; border-radius: 28px; font-size: 1rem; }
+  .card strong { font-size: clamp(1.8rem, 9.5vw, 2.6rem); }
   .cover { height: 130px; padding-top: 18px; }
   .cover svg { width: 130px; }
   .crowd svg { flex-basis: 24vw; }
