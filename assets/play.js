@@ -14,3 +14,8 @@ people.addEventListener("click", ({ target }) => {
   buttons[picked].querySelector("svg").classList.add("masked");
   impostor = (picked + 1 + Math.floor(Math.random() * (buttons.length - 1))) % buttons.length;
 });
+
+// Shows what the impostor would see with each kind of hint.
+document.querySelector("fieldset").addEventListener("change", ({ target }) => {
+  document.querySelector(".given").textContent = target.value;
+});
