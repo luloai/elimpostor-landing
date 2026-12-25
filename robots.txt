@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://elimpostor.luloai.com/sitemap.xml
+Sitemap: https://impostor.luloai.com/sitemap.xml
